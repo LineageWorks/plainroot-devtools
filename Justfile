@@ -25,6 +25,20 @@ run-designer *args:
     cd {{quote(invocation_directory())}}
     exec "$build_dir/plainroot-designer" "$@"
 
+# Check that the IDE's committed shell matches a fresh Designer export.
+[positional-arguments]
+check-ide-design ide_dir="plainroot-ide":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    ide_dir=$(realpath "$1")
+    scratch=$(mktemp -d)
+    trap 'rm -rf -- "$scratch"' EXIT
+    just run-designer --export-application "$ide_dir/design/workbench.json" "$scratch/generated"
+    if [[ ! -f "$ide_dir/design/generated/messages.pot" ]]; then
+        rm -- "$scratch/generated/messages.pot"
+    fi
+    diff -ru -- "$ide_dir/design/generated" "$scratch/generated"
+
 _configure project:
     @if [ ! -f "{{project}}/meson.build" ]; then \
         printf 'Missing %s. Initialize the workspace submodules first.\n' "{{project}}" >&2; \
