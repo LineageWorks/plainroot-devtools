@@ -24,11 +24,11 @@ Initialize the three pinned Git submodules in a clone:
 git submodule update --init --recursive
 ```
 
-With the Plainroot Toolkit development package available through `pkg-config`,
-run `just configure` to configure every project under `build/`. The initial
-Meson projects check the Toolkit dependency and provide the build entry point
-for each app. For a standalone checkout, run `meson setup build` in the app's
-repository. Set `PKG_CONFIG_PATH` when using a non-system installation.
+Run `just configure` to configure the projects under `build/`. For a standalone
+checkout, run `meson setup build` in the app's repository. Set `PKG_CONFIG_PATH`
+when using a non-system installation. The Designer is the first runnable app.
+Its [build and run instructions](plainroot-designer/README.md#build-and-run)
+list its dependencies and show how to open the settings form.
 
 ## License
 
