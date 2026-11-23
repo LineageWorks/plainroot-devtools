@@ -26,13 +26,14 @@ git submodule update --init --recursive
 
 Run `just configure` to configure the projects under `build/`. For a standalone
 checkout, run `meson setup build` in the app's repository. Set `PKG_CONFIG_PATH`
-when using a non-system installation. The Designer is the first runnable app.
-Its [build and run instructions](plainroot-designer/README.md#build-and-run)
-list its dependencies and show how to open the settings form.
+when using a non-system installation.
 
-From this workspace, run `just designer` to build and launch the app, or
+Run `just run-ide` to build and launch Plainroot IDE, or
+`just run-ide /path/to/project` to open a folder. `just ide` is an alias.
+
+Run `just designer` to build and launch Plainroot Designer, or
 `just designer plainroot-designer/tests/settings.json` to open the sample.
-The recipe also finds libraries already built in the adjacent desktop workspace.
+Both launch recipes find libraries already built in the adjacent desktop workspace.
 
 Run `just check-ide-design` to regenerate the IDE shell in a temporary directory
 and compare it with the checked-in C++ and Lua files. The check exits with an
