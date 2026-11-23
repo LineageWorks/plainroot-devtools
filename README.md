@@ -30,6 +30,10 @@ when using a non-system installation. The Designer is the first runnable app.
 Its [build and run instructions](plainroot-designer/README.md#build-and-run)
 list its dependencies and show how to open the settings form.
 
+From this workspace, run `just designer` to build and launch the app, or
+`just designer plainroot-designer/tests/settings.json` to open the sample.
+The recipe also finds libraries already built in the adjacent desktop workspace.
+
 ## License
 
 GNU General Public License version 3 or later. See [LICENSE](LICENSE).
