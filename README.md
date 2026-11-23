@@ -4,11 +4,14 @@ Plainroot Dev Tools is the optional workspace for Lineage Works' agent-assisted
 development applications. It is a sibling of `plainroot-desktop`, like
 `plainroot-games`. Each application has its own repository and Meson project.
 
+Build the Designer first. The IDE will use its generated native workspace shell
+as the first application integration. [Designer roadmap](plainroot-designer/docs/roadmap.md)
+
 | Repository | First milestone |
 | --- | --- |
 | [`plainroot-ide`](plainroot-ide/) | Open a local workspace, browse its folders, and edit and save a file. |
 | [`plainroot-modeler`](plainroot-modeler/) | Save and reopen C4 context and container views that reference the same model elements. |
-| [`plainroot-designer`](plainroot-designer/) | Compose a Plainroot settings form and preview it using the toolkit's native widgets. |
+| [`plainroot-designer`](plainroot-designer/) | Preview a Plainroot settings form and generate C++ and Lua views from the same design. |
 
 The [agentic applications roadmap](https://github.com/LineageWorks/plainroot-docs/blob/main/plainroot-agentic-apps-roadmap.md)
 covers shared language support, MCP, and the Agent Memory evaluation.
