@@ -28,6 +28,10 @@ _run project caller_dir *args:
         [[ -d "$pc_dir" ]] || continue
         export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}$pc_dir"
     done
+    widget_host_dir="$PWD/../plainroot-desktop/build/plainroot-plugins"
+    if [[ "$project" == plainroot-ide && -x "$widget_host_dir/plainroot-pluginsd" ]]; then
+        export PATH="$widget_host_dir:$PATH"
+    fi
     if [[ ! -f "$build_dir/meson-private/coredata.dat" ]]; then
         just _configure "$project"
     elif [[ -n "${PKG_CONFIG_PATH:-}" ]]; then
