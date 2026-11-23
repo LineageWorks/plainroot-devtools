@@ -1,0 +1,21 @@
+# Plainroot Dev Tools
+
+This optional sibling workspace pins the independent IDE, software modeler,
+and UI/UX designer repositories. Make application changes in the owning
+repository and commit them there before updating the workspace submodule pin.
+Keep each app independently configurable against installed Plainroot
+dependencies. Use the workspace for integration checks when apps share a
+dependency or workflow.
+
+Use `plainroot-toolkit` for native application lifecycle and UI integration.
+Keep editing, model, and design document rules in the owning projects. The IDE
+owns workspace policy and agent sessions. The modeler and designer own their
+document commands and validation. Keep Agent Memory optional.
+
+For user-facing work, follow the Plainroot consumer localization skill in the
+adjacent `plainroot-desktop` checkout. Each app owns its English source strings
+and German, Russian, Arabic, and Hebrew catalogs.
+
+Before committing, run the relevant checks, inspect the staged diff, and run
+`git diff --check`. Preserve the human Git author and use the project family's
+`AI-Assisted-By` trailer for AI-assisted changes.
