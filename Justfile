@@ -5,6 +5,7 @@ configure: (_configure "plainroot-ide") (_configure "plainroot-modeler") (_confi
 
 alias designer := run-designer
 alias ide := run-ide
+alias modeler := run-modeler
 
 # Build and launch Plainroot Designer, optionally opening a design file.
 [positional-arguments]
@@ -15,6 +16,11 @@ run-designer *args:
 [positional-arguments]
 run-ide *args:
     @just _run plainroot-ide {{quote(invocation_directory())}} "$@"
+
+# Build and launch Plainroot Modeler, optionally opening a model file.
+[positional-arguments]
+run-modeler *args:
+    @just _run plainroot-modeler {{quote(invocation_directory())}} "$@"
 
 [positional-arguments]
 _run project caller_dir *args:

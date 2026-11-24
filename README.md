@@ -33,7 +33,11 @@ Run `just run-ide` to build and launch Plainroot IDE, or
 
 Run `just designer` to build and launch Plainroot Designer, or
 `just designer plainroot-designer/tests/settings.json` to open the sample.
-Both launch recipes find libraries already built in the adjacent desktop workspace.
+
+Run `just modeler` to build and launch Plainroot Modeler, or
+`just modeler plainroot-modeler/fixtures/notes.model.json` to open the Notes
+fixture. The launch recipes find libraries already built in the adjacent
+desktop workspace.
 
 Run `just check-ide-design` to regenerate the IDE shell in a temporary directory
 and compare it with the checked-in C++ and Lua files. The check exits with an
