@@ -12,8 +12,8 @@ Keep editing, model, and design document rules in the owning projects. The IDE
 owns workspace policy and agent sessions. The modeler and designer own their
 document commands and validation. Keep Agent Memory optional.
 
-For user-facing work, follow the Plainroot consumer localization skill in the
-adjacent `plainroot-desktop` checkout. Each app owns its English source strings
+For user-facing work, follow the [Plainroot consumer localization skill](https://github.com/LineageWorks/plainroot-skills/tree/main/skills/plainroot-consumer-localization)
+in the adjacent `plainroot-skills` checkout. Each app owns its English source strings
 and German, Russian, Arabic, and Hebrew catalogs.
 
 Before committing, run the relevant checks, inspect the staged diff, and run
