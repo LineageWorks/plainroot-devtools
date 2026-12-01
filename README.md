@@ -49,6 +49,9 @@ Plainroot package metadata.
 
 Run `just run-ide` to build and launch Plainroot IDE, or
 `just run-ide /path/to/project` to open a folder. `just ide` is an alias.
+Use `just --set locale de ide`, `just --set locale ar designer`, or
+`just --set locale he modeler` to select the application language.
+The default follows `PLAINROOT_LOCALE` or the session locale.
 
 Run `just designer` to build and launch Plainroot Designer, or
 `just designer plainroot-designer/tests/settings.json` to open the sample.

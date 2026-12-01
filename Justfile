@@ -1,5 +1,6 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
+locale := env_var_or_default("PLAINROOT_LOCALE", "system")
 shared_scripts := env_var_or_default("PLAINROOT_SCRIPTS_ROOT", "../plainroot-scripts")
 
 default:
@@ -45,17 +46,17 @@ alias modeler := run-modeler
 # Build and launch Plainroot Designer, optionally opening a design file.
 [positional-arguments]
 run-designer *args:
-    ./scripts/workspace.sh run plainroot-designer {{quote(invocation_directory())}} "$@"
+    PLAINROOT_LOCALE={{quote(locale)}} ./scripts/workspace.sh run plainroot-designer {{quote(invocation_directory())}} "$@"
 
 # Build and launch Plainroot IDE, optionally opening a project folder.
 [positional-arguments]
 run-ide *args:
-    ./scripts/workspace.sh run plainroot-ide {{quote(invocation_directory())}} "$@"
+    PLAINROOT_LOCALE={{quote(locale)}} ./scripts/workspace.sh run plainroot-ide {{quote(invocation_directory())}} "$@"
 
 # Build and launch Plainroot Modeler, optionally opening a model file.
 [positional-arguments]
 run-modeler *args:
-    ./scripts/workspace.sh run plainroot-modeler {{quote(invocation_directory())}} "$@"
+    PLAINROOT_LOCALE={{quote(locale)}} ./scripts/workspace.sh run plainroot-modeler {{quote(invocation_directory())}} "$@"
 
 # Check that the IDE's committed shell matches a fresh Designer export.
 [positional-arguments]
@@ -65,7 +66,7 @@ check-ide-design ide_dir="plainroot-ide":
     ide_dir=$(realpath "$1")
     scratch=$(mktemp -d)
     trap 'rm -rf -- "$scratch"' EXIT
-    just run-designer --export-application "$ide_dir/design/workbench.json" "$scratch/generated"
+    just --set locale {{quote(locale)}} run-designer --export-application "$ide_dir/design/workbench.json" "$scratch/generated"
     if [[ ! -f "$ide_dir/design/generated/messages.pot" ]]; then
         rm -- "$scratch/generated/messages.pot"
     fi
