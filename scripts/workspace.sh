@@ -179,14 +179,14 @@ case "$ACTION" in
     status=0
     for project in "${PROJECTS[@]}"; do
       [[ -f "$BUILD_ROOT/$project/build.ninja" ]] || { printf 'error: %s is not built; run just build first\n' "$project" >&2; exit 1; }
-      env LD_LIBRARY_PATH="$local_library_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" meson test --no-rebuild -C "$BUILD_ROOT/$project" --print-errorlogs || status=1
+      env LD_LIBRARY_PATH="$local_library_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" meson test -C "$BUILD_ROOT/$project" --print-errorlogs || status=1
     done
     exit "$status" ;;
   test-project)
     project=$1; validate_project "$project" >/dev/null
     [[ -f "$BUILD_ROOT/$project/build.ninja" ]] || { printf 'error: %s is not built; run just build-project %s first\n' "$project" "$project" >&2; exit 1; }
     local_library_path="$(library_path)"
-    env LD_LIBRARY_PATH="$local_library_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" meson test --no-rebuild -C "$BUILD_ROOT/$project" --print-errorlogs "${@:2}" ;;
+    env LD_LIBRARY_PATH="$local_library_path${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" meson test -C "$BUILD_ROOT/$project" --print-errorlogs "${@:2}" ;;
   stage)
     prepare_build
     mkdir -p -- "$STAGE_ROOT"
