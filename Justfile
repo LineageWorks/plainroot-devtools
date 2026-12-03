@@ -64,10 +64,8 @@ check-ide-design ide_dir="plainroot-ide":
     #!/usr/bin/env bash
     set -euo pipefail
     ide_dir=$(realpath "$1")
-    scratch=$(mktemp -d)
-    trap 'rm -rf -- "$scratch"' EXIT
-    just --set locale {{quote(locale)}} run-designer --export-application "$ide_dir/design/workbench.json" "$scratch/generated"
-    if [[ ! -f "$ide_dir/design/generated/messages.pot" ]]; then
-        rm -- "$scratch/generated/messages.pot"
-    fi
-    diff -ru -- "$ide_dir/design/generated" "$scratch/generated"
+    options=()
+    template="$ide_dir/design/generated/messages.pot"
+    if [[ ! -e "$template" && ! -L "$template" ]]; then options+=(--without-messages); fi
+    just --set locale {{quote(locale)}} run-designer --check-application-export \
+        "$ide_dir/design/workbench.json" "$ide_dir/design/generated" "${options[@]}"

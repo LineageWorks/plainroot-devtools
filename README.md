@@ -66,10 +66,10 @@ Use `just status` to inspect the workspace and pinned projects, `just update`
 with `PLAINROOT_UPDATE_REPOS=1` to update submodules, and `just push` to publish
 eligible local commits.
 
-Run `just check-ide-design` to regenerate the IDE shell in a temporary directory
-and compare it with the checked-in C++ and Lua files. The check exits with an
-error and shows the diff if the exports are stale. The IDE owns its gettext
-catalogs and can check in the generated message template when it uses it.
+Run `just check-ide-design` to compare the checked-in C++ and Lua files with
+the Designer project. The read-only check lists missing, changed, and extra
+files and exits with an error if the exports are stale. The IDE owns its
+gettext catalogs and can check in the generated message template when it uses it.
 
 ## License
 
