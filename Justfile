@@ -24,6 +24,11 @@ test:
 test-project project *tests:
     ./scripts/workspace.sh test-project "{{project}}" {{tests}}
 
+# Verify upgraded IDE provider paths against a private keyring and fake HTTP transport.
+[group("tests")]
+check-auth-migration:
+    ./scripts/workspace.sh check-auth-migration
+
 stage:
     ./scripts/workspace.sh stage
 

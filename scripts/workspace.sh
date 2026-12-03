@@ -16,14 +16,14 @@ JOBS="${PLAINROOT_BUILD_JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || printf 
 PROJECTS=(plainroot-ide plainroot-modeler plainroot-designer)
 
 usage() {
-  printf 'Usage: %s {configure|build|build-if-needed|build-project PROJECT|test|test-project PROJECT|stage|run PROJECT CALLER_DIR [ARG...] }\n' "${0##*/}"
+  printf 'Usage: %s {configure|build|build-if-needed|build-project PROJECT|test|test-project PROJECT|check-auth-migration|stage|run PROJECT CALLER_DIR [ARG...] }\n' "${0##*/}"
 }
 
 if (($# < 1)); then usage >&2; exit 2; fi
 ACTION=$1
 shift
 case "$ACTION" in
-  configure|build|build-if-needed|test|stage) (($# == 0)) || { usage >&2; exit 2; } ;;
+  configure|build|build-if-needed|test|check-auth-migration|stage) (($# == 0)) || { usage >&2; exit 2; } ;;
   build-project|test-project) (($# >= 1)) || { usage >&2; exit 2; } ;;
   run) (($# >= 2)) || { usage >&2; exit 2; } ;;
   *) usage >&2; exit 2 ;;
@@ -168,7 +168,24 @@ run_project() {
   exec "$locale_runner" "${PLAINROOT_LOCALE:-system}" "$BUILD_ROOT/$project/po" "$BUILD_ROOT/$project/$project" "$@"
 }
 
+check_auth_migration() (
+  local responses="$BUILD_ROOT/plainroot-ide/plainroot-ide-openai-test"
+  local github="$BUILD_ROOT/plainroot-ide/plainroot-ide-git-review-test"
+  local fixture="$API_BUILD_ROOT/plainroot-auth/libplainroot-auth-device-fixture.so"
+  if [[ ! -x "$responses" || ! -x "$github" || ! -f "$fixture" ]]; then
+    printf 'error: build Plainroot Auth with tests and build the Git-enabled IDE first\n' >&2
+    return 1
+  fi
+  local sandbox
+  sandbox="$(mktemp -d)"
+  trap 'rm -rf -- "$sandbox"' EXIT
+  env LD_LIBRARY_PATH="$(library_path)" XDG_DATA_HOME="$sandbox" XDG_DATA_DIRS="$sandbox" \
+    PYTHONPATH="$API_ROOT/plainroot-auth/tests" PYTHONDONTWRITEBYTECODE=1 \
+    dbus-run-session -- python3 "$ROOT_DIR/tests/auth-migration.py" "$responses" "$github" "$fixture"
+)
+
 case "$ACTION" in
+  check-auth-migration) check_auth_migration ;;
   configure) configure_all ;;
   build) build_all ;;
   build-project) build_project "$1" ;;
