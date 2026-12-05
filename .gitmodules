@@ -1,12 +1,12 @@
 [submodule "plainroot-ide"]
 	path = plainroot-ide
-	url = git@github.com:LineageWorks/plainroot-ide.git
+	url = https://github.com/LineageWorks/plainroot-ide.git
 	branch = main
 [submodule "plainroot-modeler"]
 	path = plainroot-modeler
-	url = git@github.com:LineageWorks/plainroot-modeler.git
+	url = https://github.com/LineageWorks/plainroot-modeler.git
 	branch = main
 [submodule "plainroot-designer"]
 	path = plainroot-designer
-	url = git@github.com:LineageWorks/plainroot-designer.git
+	url = https://github.com/LineageWorks/plainroot-designer.git
 	branch = main
