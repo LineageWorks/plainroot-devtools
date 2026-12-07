@@ -6,3 +6,5 @@
   IDE.
 - Record the pinned Modeler notation work and Designer v1.0 visual milestone.
   IDE Visual Profile 11 remains reserved for the architectural reassessment.
+- The IDE restores workspace build profiles, including Make and CMake
+  settings, compiler, and Debug or Release.
