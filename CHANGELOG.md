@@ -8,3 +8,5 @@
   IDE Visual Profile 11 remains reserved for the architectural reassessment.
 - The IDE restores workspace build profiles, including Make and CMake
   settings, compiler, and Debug or Release.
+- The IDE can exchange portable Meson, Make, and CMake build profiles
+  after the user reviews the imported settings.
