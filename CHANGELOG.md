@@ -2,6 +2,8 @@
 
 ## 0.1.0 (unreleased)
 
+- IDE Markdown previews use the document paragraph direction.
+
 - Establish the first versioned Dev Tools aggregate with Modeler, Designer, and
   IDE.
 - Record the pinned Modeler notation work and Designer v1.0 visual milestone.
