@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## Unreleased
 
 - IDE Markdown previews use the document paragraph direction.
+
+## 0.1.0
 
 - Establish the first versioned Dev Tools aggregate with Modeler, Designer, and
   IDE.
