@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Track delivered Modeler document profiles in its component changelog.
+
 - IDE Markdown previews use the document paragraph direction.
 
 ## 0.1.0
