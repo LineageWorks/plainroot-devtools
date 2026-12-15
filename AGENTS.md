@@ -16,7 +16,7 @@ document commands and validation. Keep Agent Memory optional.
 
 For user-facing work, follow the [Plainroot consumer localization skill](https://github.com/LineageWorks/plainroot-skills/tree/main/skills/plainroot-consumer-localization)
 in the adjacent `plainroot-skills` checkout. Each app owns its English source strings
-and German, Russian, Arabic, and Hebrew catalogs.
+and German, Italian, Russian, Arabic, and Hebrew catalogs.
 
 Before committing, run the relevant checks, inspect the staged diff, and run
 `git diff --check`. Preserve the human Git author and use the project family's
